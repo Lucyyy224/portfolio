@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modeling · Ruoqing Zhang</title><link rel="stylesheet" href="folio.css?v=20"><style>
+body.album{margin:auto;padding:0 5%;background:white;color:#181816;border:none;width:100%;max-width:2000px;font:16px Georgia,serif}
+header,.end{display:flex;justify-content:space-between;align-items:center;padding:36px 0;gap:18px}
+header a:first-child{font-size:clamp(20px,2.2vw,36px);letter-spacing:-.04em}
+.album main h1{font:normal clamp(34px,4.6vw,70px) Georgia;letter-spacing:-.045em;margin:4vw 0 6vw;text-align:center}
+main section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(32px,6vw,100px);align-items:start}
+figure{margin:0 0 clamp(44px,6vw,100px)}figure img{width:100%;height:auto;display:block;cursor:zoom-in}figcaption{font:italic 15px Georgia;margin-top:14px;text-align:center}
+@media(max-width:900px){main section{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){main section{grid-template-columns:1fr}.album main h1{margin:26px 0 42px}header{font-size:14px}}
+
+.album main h1{margin-bottom:16px}
+.credits{text-align:center;font:16px/1.7 Arial;margin:0 0 5vw}
+main section{display:grid;grid-template-columns:1fr 1.05fr;gap:2vw;max-width:1240px;margin:auto;align-items:center}
+figure{margin:0}figure:first-child{grid-row:span 2}figure:last-child{grid-column:1/-1;margin:3vw auto;width:86%}
+@media(max-width:680px){main section{display:block}figure,figure:last-child{width:100%;margin:24px auto}}
+main h2{text-align:center;font:normal clamp(29px,3vw,46px) Georgia;letter-spacing:-.035em;margin:clamp(52px,7vw,110px) 0 10px}
+.credits{margin-bottom:2.6vw}
+.looks{grid-template-columns:repeat(3,1fr);align-items:start;gap:1.4vw}
+.n4{grid-template-columns:repeat(4,1fr)}
+.looks figure{grid-area:auto;width:100%;margin:0}
+@media(max-width:680px){.looks figure{margin:20px auto}}
+</style><body class="album"><header><a href="index.html">Ruoqing Zhang</a><a href="index.html#other">← Other</a></header><main><h1>Modeling</h1><h2>Jessica Chan</h2><p class="credits">Designer · Spring 2026</p><section class="looks n3"><figure><a href="look-1.jpg"><img src="look-1.jpg" alt="Burgundy train on the staircase"></a></figure><figure><a href="look-2.jpg"><img src="look-2.jpg" alt="Burgundy gown with sculpted shoulders"></a></figure><figure><a href="look-3.jpg"><img src="look-3.jpg" alt="Sunlit portrait in burgundy"></a></figure></section><h2>Alex Li</h2><p class="credits">Designer · Spring 2026</p><section class="looks n3"><figure><a href="look-4.jpg"><img src="look-4.jpg" alt="White runway look"></a></figure><figure><a href="look-5.jpg"><img src="look-5.jpg" alt="Pleated train and wide-brimmed hat"></a></figure><figure><a href="look-6.jpg"><img src="look-6.jpg" alt="Asymmetric white draping"></a></figure></section><h2>Alex Li</h2><p class="credits">Designer · Fall 2025</p><section class="looks n4"><figure><a href="look-7.jpg"><img src="look-7.jpg" alt="Seated beside a black coat"></a></figure><figure><a href="look-8.jpg"><img src="look-8.jpg" alt="Long black coat and mesh dress"></a></figure><figure><a href="look-9.jpg"><img src="look-9.jpg" alt="Mesh dress beside a clothes rail"></a></figure><figure><a href="look-10.jpg"><img src="look-10.jpg" alt="Black coat collar in monochrome"></a></figure></section><h2>Juni Studio</h2><p class="credits">Modeling · Fall 2024<br>Designer: Kaylie Thao Huynh</p><section><figure><a href="juni-1.jpg"><img src="juni-1.jpg" alt="White balloon dress and red beret on the runway"></a></figure><figure><a href="juni-2.jpg"><img src="juni-2.jpg" alt="Models lining up backstage"></a></figure><figure><a href="juni-3.png"><img src="juni-3.png" alt="A quiet moment backstage in red and white"></a></figure><figure><a href="juni-4.jpg"><img src="juni-4.jpg" alt="Runway finale in motion"></a></figure></section></main><div class="end"><a href="index.html#other">← Other</a><a href="#">Back to top ↑</a></div><dialog id="viewer" aria-label="Modeling gallery"><img alt=""><footer><button aria-label="Previous photo">←</button><span aria-live="polite"></span><button aria-label="Next photo">→</button><button aria-label="Close">×</button></footer></dialog>
+<script>
+const photos=Array.from(document.querySelectorAll('figure a')),viewer=document.querySelector('#viewer'),picture=viewer.querySelector('img'),controls=viewer.querySelectorAll('button')
+let active=0
+function showPhoto(i){
+ active=(i+photos.length)%photos.length
+ picture.src=photos[active].href
+ picture.alt=photos[active].firstElementChild.alt
+ viewer.querySelector('span').textContent=(active+1)+' / '+photos.length
+ if(!viewer.open)viewer.showModal()
+}
+photos.forEach((a,i)=>a.onclick=e=>{if(!e.metaKey&&!e.ctrlKey){e.preventDefault();showPhoto(i)}})
+controls[0].onclick=()=>showPhoto(active-1)
+controls[1].onclick=picture.onclick=()=>showPhoto(active+1)
+controls[2].onclick=()=>viewer.close()
+viewer.onkeydown=e=>{if(e.key==='ArrowLeft')showPhoto(active-1);if(e.key==='ArrowRight')showPhoto(active+1)}
+</script></body></html>

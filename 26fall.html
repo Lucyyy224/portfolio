@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>26fall — Photography · Ruoqing Zhang</title><link rel="stylesheet" href="folio.css?v=20"><style>
+body.album{margin:auto;padding:0 5%;background:white;color:#181816;border:none;width:100%;max-width:2000px;font:16px Georgia,serif}
+header,.end{display:flex;justify-content:space-between;align-items:center;padding:36px 0;gap:18px}
+header a:first-child{font-size:clamp(20px,2.2vw,36px);letter-spacing:-.04em}
+.album main h1{font:normal clamp(34px,4.6vw,70px) Georgia;letter-spacing:-.045em;margin:4vw 0 6vw;text-align:center}
+main section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(32px,6vw,100px);align-items:start}
+figure{margin:0 0 clamp(44px,6vw,100px)}figure img{width:100%;height:auto;display:block;cursor:zoom-in}figcaption{font:italic 15px Georgia;margin-top:14px;text-align:center}
+@media(max-width:900px){main section{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){main section{grid-template-columns:1fr}.album main h1{margin:26px 0 42px}header{font-size:14px}}
+</style><body class="album"><header><a href="index.html">Ruoqing Zhang</a><a href="index.html#photography">← Photography</a></header><main><h1>26fall</h1><section><figure><a href="photo-DSC09265.jpg" style="flex:1.50000"><img loading="lazy" width="2400" height="1600" alt="Backlit portrait against an American flag" src="photo-DSC09265.jpg"></a><figcaption>No. 01, Fall 2026</figcaption></figure><figure><a href="photo-DSC09281.jpg" style="flex:0.66667"><img loading="lazy" width="1600" height="2400" alt="A figure framed by a metal staircase" src="photo-DSC09281.jpg"></a><figcaption>No. 02, Fall 2026</figcaption></figure><figure><a href="photo-DSC09311.jpg" style="flex:0.72083"><img loading="lazy" width="1730" height="2400" alt="A shopper facing a display of mirrors" src="photo-DSC09311.jpg"></a><figcaption>No. 03, Fall 2026</figcaption></figure><figure><a href="photo-DSC09358.jpg" style="flex:1.50000"><img loading="lazy" width="2400" height="1600" alt="Commuters on a subway platform in black and white" src="photo-DSC09358.jpg"></a><figcaption>No. 04, Fall 2026</figcaption></figure><figure><a href="photo-DSC09367.jpg" style="flex:1.50000"><img loading="lazy" width="2400" height="1600" alt="An amber sign reflected in train windows" src="photo-DSC09367.jpg"></a><figcaption>No. 05, Fall 2026</figcaption></figure><figure><a href="photo-f0000007.jpg" style="flex:0.66667"><img loading="lazy" width="1600" height="2400" alt="A man seen through a food counter display" src="photo-f0000007.jpg"></a><figcaption>No. 06, Fall 2026</figcaption></figure><figure><a href="photo-f0000045.jpg" style="flex:0.66667"><img loading="lazy" width="1600" height="2400" alt="Silhouettes beneath neon stripes and a blue Statue of Liberty" src="photo-f0000045.jpg"></a><figcaption>No. 07, Fall 2026</figcaption></figure></section></main><div class="end"><a href="index.html#photography">← All series</a><a href="#">Back to top ↑</a></div><dialog id="viewer" aria-label="Photography, Fall 2026"><img alt=""><footer><button aria-label="Previous photo">←</button><span aria-live="polite"></span><button aria-label="Next photo">→</button><button aria-label="Close">×</button></footer></dialog>
+<script>
+const photos=Array.from(document.querySelectorAll('figure a')),viewer=document.querySelector('#viewer'),picture=viewer.querySelector('img'),controls=viewer.querySelectorAll('button')
+let active=0
+function showPhoto(i){
+ active=(i+photos.length)%photos.length
+ picture.src=photos[active].href
+ picture.alt=photos[active].firstElementChild.alt
+ viewer.querySelector('span').textContent=(active+1)+' / '+photos.length
+ if(!viewer.open)viewer.showModal()
+}
+photos.forEach((a,i)=>a.onclick=e=>{if(!e.metaKey&&!e.ctrlKey){e.preventDefault();showPhoto(i)}})
+controls[0].onclick=()=>showPhoto(active-1)
+controls[1].onclick=picture.onclick=()=>showPhoto(active+1)
+controls[2].onclick=()=>viewer.close()
+viewer.onkeydown=e=>{if(e.key==='ArrowLeft')showPhoto(active-1);if(e.key==='ArrowRight')showPhoto(active+1)}
+</script><script>
+const gallery=document.querySelector('main section'),frames=[...gallery.children]
+function arrange(){
+const cols=innerWidth<=570?1:innerWidth<=900?2:3
+if(gallery.childElementCount===cols)return
+const bins=Array.from({length:cols},()=>document.createElement('div'))
+gallery.replaceChildren(...bins)
+for(const f of frames)bins.reduce((a,b)=>a.offsetHeight<=b.offsetHeight?a:b).append(f)
+}
+arrange();window.addEventListener('resize',arrange)
+</script></body></html>
