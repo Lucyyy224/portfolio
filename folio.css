@@ -64,3 +64,10 @@ body:not(.home){max-width:1320px}
 @media(max-width:1150px) and (min-width:661px){.stamp{font-size:12px;min-width:36px;padding:0 12px}.tabs{gap:5px}}
 @media(max-width:660px){.shots{display:grid}.shots a{width:100%}.mast .stamp{padding:0 1px}.mast .tabs{gap:1px}.stamp:nth-child(6){flex:1.25}}
 .tabs .stamp:nth-child(6){order:1}.tabs .stamp:nth-child(4),.tabs .stamp:nth-child(5){order:2}
+
+#selected .grid{grid-template-columns:minmax(0,1fr);row-gap:clamp(36px,5vw,80px)}
+#selected .card{display:block}
+#selected .card img{aspect-ratio:2.25;object-position:center}
+#selected .card:hover img{transform:scale(1.006)}
+#selected .card strong{font-size:clamp(24px,3vw,48px)}
+@media(max-width:700px){#selected .card img{aspect-ratio:1.5}}
