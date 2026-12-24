@@ -66,22 +66,24 @@ body:not(.home){max-width:1320px}
 @media(max-width:660px){.shots{display:grid}.shots a{width:100%}.mast .stamp{padding:0 1px}.mast .tabs{gap:1px}.stamp:nth-child(6){flex:1.25}}
 .tabs .stamp:nth-child(6){order:1}.tabs .stamp:nth-child(4),.tabs .stamp:nth-child(5){order:2}
 
-#selected .grid{grid-template-columns:minmax(0,1fr);row-gap:clamp(36px,5vw,80px)}
-#selected .card{display:block}
-#selected .card strong{font-size:clamp(24px,3vw,48px)}
+#design .grid{grid-template-columns:minmax(0,1fr);row-gap:clamp(36px,5vw,80px)}
+#design .card{display:block}
+#design .card strong{font-size:clamp(24px,3vw,48px)}
 
 /* ---------- Layout and detail ---------- */
 .frame{display:block;position:relative;overflow:hidden;aspect-ratio:1.36;background:var(--ground,white)}
 .card .frame img{width:100%;height:100%;aspect-ratio:auto;background:none;transition:none}
 .card:hover .frame img{transform:none}
-#selected .frame{aspect-ratio:2.25}
+#design .frame{aspect-ratio:2.25}
+#artwork{padding-top:clamp(64px,8vw,130px)}
+@media(min-width:961px){#artwork .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .card strong{display:inline-block}
 .group h2 span{margin-left:.35em}
 a:focus-visible,button:focus-visible,.stage:focus-visible{outline:3px solid #a52d69;outline-offset:4px}
 body:not(.home):not(.album)>footer{align-items:baseline;gap:24px}
 body:not(.home):not(.album)>footer a:last-child{font:italic 500 clamp(24px,3.4vw,50px)/1.1 Georgia,serif;letter-spacing:-.05em;text-align:right}
 @media(max-width:660px){
-  #selected .frame{aspect-ratio:1.5}#other .frame{aspect-ratio:1.6}
+  #design .frame{aspect-ratio:1.5}#artwork .frame{aspect-ratio:1.6}
   .mast .tabs{max-width:none;gap:4px;flex-wrap:nowrap}
   .mast .tabs .stamp{flex:1 1 auto;font-size:clamp(11px,3.25vw,13px);height:40px;padding:0 7px;white-space:nowrap}
   html{scroll-padding-top:64px}

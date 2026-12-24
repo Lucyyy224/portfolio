@@ -71,7 +71,7 @@ if(mouse){
   const tag=make('span',{id:'tag',className:'stamp',ariaHidden:'true'})
   document.body.append(tag)
   let rest=()=>{},px=0,py=0
-  for(const card of $$('#selected .card')){
+  for(const card of $$('.card[data-spreads]')){
     const frame=$('.frame',card),[from,to]=card.dataset.spreads.split('-').map(Number)
     let pages=null,shown=-1
     const show=n=>{
